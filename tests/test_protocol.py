@@ -12,6 +12,9 @@ metadata = {
 }
 
 def run(protocol: protocol_api.ProtocolContext) -> None:
+    """Move to injected COORDS (y, x) in mm relative to the well-array center.
+    Requires the specified plate and tip rack on the configured deck slots.
+    """
     tips = protocol.load_labware(
         "opentrons_96_filtertiprack_1000ul", "1"
     )

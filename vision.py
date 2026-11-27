@@ -10,6 +10,9 @@ def restrict_visual_field(
     rgb_img: npt.NDArray[np.uint8],
     anchor_size: int = 1000
 ) -> npt.NDArray[np.uint8]:
+    """Crop to the detected gel field; requires a visible calibration region.
+    anchor_size is the minimum accepted region area in pixels.
+    """
     hsv = cv2.cvtColor(rgb_img, cv2.COLOR_RGB2HSV)
     orange_mask = cv2.inRange(
         hsv,                      # hardcoded:
@@ -33,6 +36,9 @@ def find_blue_coords(
     rgb_img: npt.NDArray[np.uint8],
     spot_size: int = 500
 ) -> npt.NDArray[np.float64]:
+    """Return blue-spot centers as (y, x) pixels and their boolean mask.
+    Expects RGB input; spot_size is the minimum spot area in pixels.
+    """
     hsv = cv2.cvtColor(rgb_img, cv2.COLOR_RGB2HSV)
     blue_mask = cv2.inRange(
         hsv,
@@ -91,6 +97,7 @@ def convert_mm(
     mm_per_px_y: float,
     mm_per_px_x: float
 ) -> npt.NDArray[np.float64]:
+    """Convert (y, x) pixel coordinates to millimeters, rounded to 0.1 mm."""
     return np.round(arr_in * np.array([mm_per_px_y, mm_per_px_x]), 1)
 
 def center(
@@ -98,6 +105,9 @@ def center(
     center_x: float = 68.6, # hardcoded from empirical gel box measurement
     center_y: float = 47.8  # ditto ^
 ) -> npt.NDArray[np.float64]:
+    """Express (y, x) millimeter coordinates relative to the gel box center.
+    Override the default center for a different calibration.
+    """
     return np.round(arr_in - np.array([center_y, center_x]), 1)
 
 def show_vision(
@@ -107,6 +117,9 @@ def show_vision(
     bboxes: npt.NDArray[np.float64]   # (cy, cx, h/2, w/2) in pixels
 ) -> None:
     # Overlay detected spots in red
+    """Display the original image, cropped field, and detected spots/boxes.
+    Uses an interactive plot; close the window to resume execution.
+    """
     overlay = cropped.copy()
     overlay[mask] = [255, 0, 0]
     overlay = cv2.addWeighted(cropped, 0.6, overlay, 0.4, 0)

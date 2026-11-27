@@ -6,6 +6,10 @@ import time
 
 
 def take_picture(outdir: Path = Path("captures")) -> Path:
+    """Capture a USB-camera image and return the saved JPEG path.
+    Requires a Windows DirectShow camera; relative outdir paths use this
+    module's directory.
+    """
     outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), outdir)
     outdir = Path(outdir)
     outdir.mkdir(exist_ok=True)

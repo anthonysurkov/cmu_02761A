@@ -9,11 +9,15 @@ import numpy.typing as npt
 
 class OT2Connection:
     def __init__(self, robot_ip: str) -> None:
+        """Configure a connection to the OT-2 at robot_ip."""
         self.base_url = f"http://{robot_ip}:31950" # port from Opentrons docus
         self.headers = {"Opentrons-Version": "2"}
 
     def run(self, protocol: str) -> None:
         # Upload protocol
+        """Upload and execute protocol source on the connected OT-2.
+        Waits for completion and raises if execution does not succeed.
+        """
         response = requests.post(
             f"{self.base_url}/protocols",
             headers=self.headers,
