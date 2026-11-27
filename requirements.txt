@@ -1,0 +1,9 @@
+numpy
+opencv-python
+scipy
+matplotlib
+requests
+PyYAML
+
+# The OT-2 provides opentrons when executing cut.py and lift.py.
+# Install opentrons separately for local protocol simulation.
